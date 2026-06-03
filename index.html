@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELEGANCE-Premium Shop</title>
+  <!-- Mixing Google Font imports humanizes the header layout patterns -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SITE HEADER / TOP NAVIGATION -->
+  <nav>
+    <div class="nav-logo">Ele<span>gance</span></div>
+    <div class="nav-right">
+      <a class="nav-link" onclick="showCollections()">Collections</a>
+      <a class="nav-link" onclick="showAbout()">About</a>
+      <button class="cart-btn" onclick="toggleCart()">
+        ☐ Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </nav>
+                   
+  <!-- MARKETING HERO BANNER -->
+  <section class="hero">
+    <p class="hero-label">New Season Arrivals</p>
+    <h1>Curated for the <em>discerning</em> few.</h1>
+    <p class="hero-sub">Browse our collection of premium products across electronics, apparel, and accessories.</p>
+  </section>
+
+  <!-- CONTENT VIEW WRAPPER -->
+  <div class="main-wrapper">
+
+    <!-- LEFT SIDEBAR FILTER CONTROLS -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <p class="sidebar-title">Categories</p>
+        <button class="category-btn active" onclick="filterCategory('all', this)">
+          <span class="cat-dot"></span> All Products <span class="cat-count" id="count-all">24</span>
+        </button>
+        <button class="category-btn" onclick="filterCategory('electronics', this)">
+          <span class="cat-dot"></span> Electronics <span class="cat-count" id="count-electronics">6</span>
+        </button>
+        <button class="category-btn" onclick="filterCategory('clothing', this)">
+          <span class="cat-dot"></span> Clothing <span class="cat-count" id="count-clothing">6</span>
+        </button>
+        <button class="category-btn" onclick="filterCategory('accessories', this)">
+          <span class="cat-dot"></span> Accessories <span class="cat-count" id="count-accessories">6</span>
+        </button>
+        <button class="category-btn" onclick="filterCategory('home', this)">
+          <span class="cat-dot"></span> Home & Living <span class="cat-count" id="count-home">6</span>
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-title">Price Range</p>
+        <div class="price-filter">
+          <div class="price-display">
+            <span>$0</span>
+            <span>Up to <span id="priceVal">$500</span></span>
+          </div>
+          <input type="range" class="range-slider" id="priceRange" min="0" max="500" value="500" step="10" oninput="updatePrice(this.value)" />
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-title">Sort By</p>
+        <select class="sort-select" id="sortBy" onchange="applyFilters()">
+          <option value="default">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-title">Rating</p>
+        <div class="rating-options">
+          <label class="rating-option">
+            <input type="checkbox" value="5" onchange="applyFilters()" class="rating-cb" />
+            <span class="stars">★★★★★</span> 5.0
+          </label>
+          <label class="rating-option">
+            <input type="checkbox" value="4" onchange="applyFilters()" class="rating-cb" />
+            <span class="stars">★★★★☆</span> 4+
+          </label>
+          <label class="rating-option">
+            <input type="checkbox" value="3" onchange="applyFilters()" class="rating-cb" />
+            <span class="stars">★★★☆☆</span> 3+
+          </label>
+        </div>
+        <button class="reset-btn" onclick="resetFilters()">↺ Reset All Filters</button>
+      </div>
+    </aside>
+
+    <!-- MAIN PRODUCT CONTENT AREA -->
+    <main class="product-area">
+      <div class="product-area-header">
+        <h2 class="area-title" id="areaTitle">All <em>Products</em></h2>
+        <p class="result-count" id="resultCount">24 items</p>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">ELEGANCE</div>
+    <p class="footer-copy">&copy; 2026 ELEGANCE. Web Project Workspace.</p>
+  </footer>
+
+  <!-- DETAIL DRAWER MODAL COMPONENT (OPTIONAL CRITERIA) -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="modal">
+      <div class="modal-img" id="modalEmoji"></div>
+      <div class="modal-body">
+        <button class="modal-close" onclick="closeModalBtn()">✕</button>
+        <p class="modal-cat" id="modalCat"></p>
+        <h2 class="modal-name" id="modalName"></h2>
+        <div class="modal-rating" id="modalRating"></div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-tags" id="modalTags"></div>
+        <div class="modal-price-row">
+          <span class="modal-price" id="modalPrice"></span>
+          <span class="modal-price-old" id="modalPriceOld"></span>
+        </div>
+        <button class="modal-add-btn" id="modalAddBtn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT DRAWER PANEL -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h2 class="cart-title">Your Cart</h2>
+      <button class="cart-close" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter"></div>
+  </div>
+
+  <!-- ACTION TOAST MESSAGES -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
